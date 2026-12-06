@@ -125,8 +125,6 @@ Alguns conceitos de orientação a objetos que aparecem no código:
 
 ## Limitações conhecidas
 
-- A verificação de diagonais só vale para tabuleiros quadrados.
-- O campo `quantity` ainda não é usado, então a vitória é sempre a linha, coluna ou diagonal inteira.
 - A validação de `piecesPerPlayer` está ligada ao `allowsMovement`. Jogos com movimento mas peças fixas desde o início (como o xadrez) precisariam de outra forma de configurar isso.
 - Na Picaria, o movimento aceita qualquer casa adjacente, incluindo diagonais a partir de qualquer ponto. No tabuleiro tradicional, as diagonais só existem a partir de alguns pontos.
 - As mensagens de erro de posição ainda falam em "1-3", o que só faz sentido para tabuleiros 3x3.
