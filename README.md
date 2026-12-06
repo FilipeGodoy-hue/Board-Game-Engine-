@@ -60,14 +60,14 @@ Cada jogo é descrito por um JSON na pasta `games/`. Exemplo, o da Picaria:
 O do Tic-Tac-Toe tem o mesmo formato, com `"allowsMovement": false` e sem `piecesPerPlayer`.
 
 | Campo | O que faz | Usado pelo motor |
-|---|---|---|
+|---|---|--|
 | `game` | nome do jogo | lido, mas ainda não exibido |
 | `board.rows`, `board.columns` | tamanho do tabuleiro | sim |
 | `players.symbols` | símbolo de cada jogador (um caractere cada) | sim |
 | `players.count` | número de jogadores | não, o motor sempre usa 2 |
 | `rules.placement` | onde se pode colocar peças | não, qualquer casa vazia vale |
 | `rules.winCondition.type` | tipo de regra de vitória; hoje só existe `ALIGNMENT` | sim |
-| `rules.winCondition.quantity` | quantas peças alinhar | não, a regra confere a linha, coluna ou diagonal inteira |
+| `rules.winCondition.quantity` | quantas peças alinhar | sim, define quantas peças seguidas são necessárias para vencer |
 | `rules.piecesPerPlayer` | peças de cada jogador, para jogos com fase de colocação | sim, quando há movimento |
 | `rules.allowsMovement` | se, depois de colocar, as peças se movem | sim |
 
@@ -127,5 +127,4 @@ Alguns conceitos de orientação a objetos que aparecem no código:
 
 - A validação de `piecesPerPlayer` está ligada ao `allowsMovement`. Jogos com movimento mas peças fixas desde o início (como o xadrez) precisariam de outra forma de configurar isso.
 - Na Picaria, o movimento aceita qualquer casa adjacente, incluindo diagonais a partir de qualquer ponto. No tabuleiro tradicional, as diagonais só existem a partir de alguns pontos.
-- As mensagens de erro de posição ainda falam em "1-3", o que só faz sentido para tabuleiros 3x3.
 - O motor sempre trabalha com dois jogadores.
