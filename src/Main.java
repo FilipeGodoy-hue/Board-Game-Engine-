@@ -24,7 +24,7 @@ public class Main {
                 case "2":
                     path = "games/picaria.json";
                     break;
-                default:
+                    default:
                     System.out.println("Invalid Option, please select 1 or 2");
                     return;
             }

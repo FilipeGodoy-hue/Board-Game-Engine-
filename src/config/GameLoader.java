@@ -43,12 +43,18 @@ public class GameLoader {
             Player p1 = new Player("Jogador 1", s1);
             Player p2 = new Player("Jogador 2", s2);
             JSONObject rules = json.getJSONObject("rules");
+            JSONObject winConditionJson = rules.getJSONObject("winCondition");
             String type = rules.getJSONObject("winCondition").getString("type");
+            int quantity = winConditionJson.getInt("quantity");
+
+            if (quantity <= 0){
+                throw new InvalidConfigurationException("Invalid configuration file: WinCondition quantity must be greater than 0.");
+            }
 
             WinCondition winCondition;
             switch (type) {
             case "ALIGNMENT":
-                winCondition = new AlignmentWinCondition();
+                winCondition = new AlignmentWinCondition(quantity);
                 break;
             default:
                 throw new InvalidConfigurationException("Unknown win condition type: " + type);

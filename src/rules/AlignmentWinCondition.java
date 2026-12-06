@@ -4,62 +4,42 @@ import board.Position;
 public class AlignmentWinCondition implements WinCondition {
 
     @Override
-    public boolean isMet(Board board , char symbol) {
+    public boolean isMet(Board board, char symbol) {
+        int[][] directions = { {0, 1}, {1, 0}, {1, 1}, {1, -1} };
 
         for (int i = 0; i < board.getRows(); i++) {
-
-            boolean linhaCompleta = true;
-
             for (int j = 0; j < board.getColumns(); j++) {
                 Position pos = new Position(i, j);
                 if (board.getPiece(pos) != symbol) {
-                    linhaCompleta = false;
-                    break;
-
+                    continue;
+                }
+                for (int[] direction : directions) {
+                    if (checkDirection(board, symbol, i, j, direction[0], direction[1])) {
+                        return true;
+                    }
                 }
             }
-
-            if (linhaCompleta) {
-                return true;
-            }
-        }
-        for (int j = 0; j < board.getColumns(); j++) {
-
-            boolean colunaCompleta = true;
-
-            for (int i = 0; i < board.getRows(); i++) {
-                Position pos = new Position(i, j);
-                if (board.getPiece(pos) != symbol) {
-                    colunaCompleta = false;
-                    break;
-                }
-            }
-            if (colunaCompleta) {
-                return true;
-            }
-        }
-        boolean diagonalPrincipal = true;
-        for (int i = 0; i < board.getRows(); i++) {
-            Position pos = new Position(i, i);
-            if (board.getPiece(pos) != symbol) {
-                diagonalPrincipal = false;
-                break;
-            }
-        }
-        if (diagonalPrincipal) {
-            return true;
-        }
-        boolean diagonalSecundaria = true;
-        for (int i = 0; i < board.getRows(); i++) {
-            Position pos = new Position(i, board.getColumns() - i - 1);
-            if (board.getPiece(pos) != symbol) {
-                diagonalSecundaria = false;
-                break;
-            }
-        }
-        if (diagonalSecundaria) {
-            return true;
         }
         return false;
+    }
+    private int quantity;
 
-    }}
+    public AlignmentWinCondition(int quantity) {
+        this.quantity = quantity;
+    }
+    private boolean checkDirection(Board board, char symbol, int row, int col, int rowStep, int colStep) {
+        for (int k = 0; k < quantity; k++){
+            int currentRow = row + k*rowStep;
+            int currentCol = col + k*colStep;
+
+            if (currentRow < 0 || currentRow >= board.getRows() || currentCol < 0 || currentCol >= board.getColumns()) {
+                return false;
+            }
+            Position pos = new Position(currentRow , currentCol);
+            if (board.getPiece(pos) != symbol) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
