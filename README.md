@@ -2,7 +2,7 @@
 
 Motor de jogos de tabuleiro em Java, feito para a disciplina de LPOO (UPE). A ideia é que o mesmo código rode jogos diferentes, e que o jogo seja definido por um arquivo JSON em vez de estar escrito direto no programa. Até agora o motor roda dois jogos: Tic-Tac-Toe (jogo da velha) e Picaria.
 
-Autores: Sofia Ruas Machado Marques e Filipe Godoy.
+Autores: Sofia Ruas Machado Marques e Luis Filipe Godoy Idrissi.
 
 ## Como compilar e rodar
 
