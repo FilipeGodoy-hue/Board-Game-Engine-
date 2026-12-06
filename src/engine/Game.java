@@ -31,7 +31,7 @@ public class Game {
         this.allowsMovement = allowsMovement;
     }
 
-    private Player getCurrentPlayer() {
+    public Player getCurrentPlayer() {
         return players[currentPlayerIndex];
     }
 
@@ -100,6 +100,32 @@ public class Game {
         }
 
     }
+    public Board getBoard() {
+        return board;
+    }
 
+    public boolean isMovementPhase() {
+        return allowsMovement && board.countPieces(getCurrentPlayer().getSymbol()) >= piecesPerPlayer;
+    }
+
+    public void placeAt(Position pos) throws InvalidPositionException, InvalidMoveException {
+        board.placePiece(pos, getCurrentPlayer().getSymbol());
+    }
+
+    public void moveAt(Position from, Position to) throws InvalidPositionException, InvalidMoveException {
+        board.movePiece(from, to, getCurrentPlayer().getSymbol());
+    }
+
+    public boolean isWin() {
+        return winCondition.isMet(board, getCurrentPlayer().getSymbol());
+    }
+
+    public boolean isDraw() {
+        return board.isFull();
+    }
+
+    public void advanceTurn() {
+        switchTurn();
+    }
 
 }

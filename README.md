@@ -128,3 +128,15 @@ Alguns conceitos de orientação a objetos que aparecem no código:
 - A validação de `piecesPerPlayer` está ligada ao `allowsMovement`. Jogos com movimento mas peças fixas desde o início (como o xadrez) precisariam de outra forma de configurar isso.
 - Na Picaria, o movimento aceita qualquer casa adjacente, incluindo diagonais a partir de qualquer ponto. No tabuleiro tradicional, as diagonais só existem a partir de alguns pontos.
 - O motor sempre trabalha com dois jogadores.
+
+## Interface gráfica (opcional)
+
+Além do terminal, o projeto tem uma versão com interface gráfica (Swing), em `GuiMain.java`. Ela reaproveita a mesma Engine e os mesmos arquivos de configuração — só muda a forma de interagir (cliques em vez de texto).
+
+Pra rodar:
+
+\`\`\`powershell
+java -cp "out;lib/json-20240303.jar" GuiMain
+\`\`\`
+
+Escolha o jogo numa caixa de diálogo, depois clique nas casas do tabuleiro pra jogar.
