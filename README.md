@@ -80,7 +80,7 @@ O `GameLoader` confere o arquivo antes de montar o jogo. Se algo estiver errado,
 - tabuleiro com linhas ou colunas menores ou iguais a zero;
 - campo obrigatório ausente ou com tipo errado (por exemplo, falta `rows`);
 - símbolo que não tenha exatamente um caractere;
-- os dois jogadores com o mesmo símbolo;
+- jogadores com o mesmo símbolo;
 - tipo de regra de vitória desconhecido;
 - com movimento, `piecesPerPlayer` ausente, menor ou igual a zero, ou grande demais para caber no tabuleiro.
 
@@ -118,7 +118,7 @@ Alguns conceitos de orientação a objetos que aparecem no código:
 
 - Encapsulamento: os atributos de `Board`, `Game`, `Player` e `Position` são privados, e o acesso é por métodos.
 - Interface e polimorfismo: `WinCondition` é uma interface e o `Game` usa só ela. O `GameLoader` escolhe a implementação (`AlignmentWinCondition`) a partir do campo `type` do JSON. Uma regra nova seria uma nova classe e um novo `case` no loader.
-- Composição: o `Game` é composto por um `Board`, dois `Player` e uma `WinCondition`, que o loader entrega pelo construtor.
+- Composição: o `Game` é composto por um `Board`, Número de jogadores `Player` e uma `WinCondition`, que o loader entrega pelo construtor.
 - Herança: as exceções do projeto estendem `Exception`.
 - Coleções e arrays: o tabuleiro é uma matriz de caracteres e os jogadores ficam em um array; o loader percorre o `JSONArray` dos símbolos.
 - Tratamento de exceções: `InvalidPositionException` e `InvalidMoveException` são tratadas dentro do `Game`, que mostra a mensagem e repete a jogada. `InvalidConfigurationException` é tratada no `Main`.
