@@ -53,7 +53,8 @@ public class GuiMain {
             for (int i = 0; i < rows; i++) {
                 for (int j = 0; j < columns; j++) {
                     JButton button = new JButton("");
-                    button.setFont(new Font("Arial", Font.PLAIN, 24));
+                    button.setFont(new Font("Arial", Font.PLAIN, 20));
+                    button.setPreferredSize(new Dimension(60, 60));
 
                     int row = i;
                     int column = j;
@@ -65,7 +66,7 @@ public class GuiMain {
             }
 
             frame.add(boardPanel);
-            frame.setSize(400, 400);
+            frame.pack();
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
         }
