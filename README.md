@@ -64,7 +64,7 @@ O do Tic-Tac-Toe tem o mesmo formato, com `"allowsMovement": false` e sem `piece
 | `game` | nome do jogo | lido, mas ainda não exibido |
 | `board.rows`, `board.columns` | tamanho do tabuleiro | sim |
 | `players.symbols` | símbolo de cada jogador (um caractere cada) | sim |
-| `players.count` | número de jogadores | não, o motor sempre usa 2 |
+| `players.count` | número de jogadores | sim, define quantos jogadores participam da partida |
 | `rules.placement` | onde se pode colocar peças | não, qualquer casa vazia vale |
 | `rules.winCondition.type` | tipo de regra de vitória; hoje só existe `ALIGNMENT` | sim |
 | `rules.winCondition.quantity` | quantas peças alinhar | sim, define quantas peças seguidas são necessárias para vencer |
