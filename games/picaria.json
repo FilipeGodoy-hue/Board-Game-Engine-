@@ -1,6 +1,6 @@
 { "game": "Picaria", 
-   "board": { "rows": 3, "columns": 3 }, 
-   "players": { "count": 2, "symbols": ["X", "O"] }, 
+   "board": { "rows": 3, "columns": 3 },
+   "players": { "count": 2, "symbols": ["X", "O"] },
    "rules": {
      "placement": "EMPTY_POSITION",
      "winCondition": { "type": "ALIGNMENT", "quantity": 3 },

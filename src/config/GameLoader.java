@@ -4,6 +4,8 @@ import exceptions.InvalidConfigurationException;
 import player.Player;
 import rules.AlignmentWinCondition;
 import rules.WinCondition;
+import java.util.Set;
+import java.util.HashSet;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -31,17 +33,29 @@ public class GameLoader {
                 throw new InvalidConfigurationException("Invalid board: rows and columns must be greater than 0.");
             }
 
-            Board boardObj = new Board(rows, columns ); 
-            JSONArray symbols = json.getJSONObject("players").getJSONArray("symbols");
-            char s1 = readSymbol(symbols, 0);
-            char s2 = readSymbol(symbols, 1);
+            Board boardObj = new Board(rows, columns );
+            JSONObject playersJson = json.getJSONObject("players");
+            JSONArray symbols = playersJson.getJSONArray("symbols");
+            int count = playersJson.getInt("count");
 
-            if (s1==s2) {
-                throw new InvalidConfigurationException("Invalid configuration file: Both of the players cannot have the same character");
+            if (count != symbols.length()) {
+                throw new InvalidConfigurationException("Invalid configuration file: players count does not match the number of symbols");
+            }
+            if (count < 2) {
+                throw new InvalidConfigurationException("Invalid configuration file: at least 2 players are required");
             }
 
-            Player p1 = new Player("Jogador 1", s1);
-            Player p2 = new Player("Jogador 2", s2);
+            Set<Character> usedSymbols = new HashSet<>();
+            Player[] players = new Player[count];
+
+            for (int i = 0; i < count; i++) {
+                char symbol = readSymbol(symbols, i);
+                if (!usedSymbols.add(symbol)) {
+                    throw new InvalidConfigurationException("Invalid configuration file: players cannot share the same symbol");
+                }
+                players[i] = new Player("Jogador " + (i + 1), symbol);
+            }
+
             JSONObject rules = json.getJSONObject("rules");
             JSONObject winConditionJson = rules.getJSONObject("winCondition");
             String type = rules.getJSONObject("winCondition").getString("type");
@@ -64,11 +78,11 @@ public class GameLoader {
             if (allowsMovement && piecesPerPlayer <=0) {
                 throw new InvalidConfigurationException("Invalid configuration file: piecesPerPlayer must be greater than 0 when movement is allowed");
             }
-            if (allowsMovement && 2*piecesPerPlayer >= rows * columns) {
+            if (allowsMovement && count*piecesPerPlayer >= rows * columns) {
                 throw new InvalidConfigurationException("Invalid configuration file: both players' pieces do not fit on the board");
             }
 
-            return new Game(boardObj, p1, p2, winCondition, piecesPerPlayer, allowsMovement);
+            return new Game(boardObj, players, winCondition, piecesPerPlayer, allowsMovement);
         }catch(JSONException e){
             throw new InvalidConfigurationException("Invalid configuration file: " + e.getMessage());
         }

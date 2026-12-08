@@ -19,11 +19,9 @@ public class Game {
     private int piecesPerPlayer;
     private boolean allowsMovement;
 
-    public Game(Board board, Player player1, Player player2, WinCondition winCondition , int piecesPerPlayer, boolean allowsMovement) {
+    public Game(Board board, Player[] players, WinCondition winCondition , int piecesPerPlayer, boolean allowsMovement) {
         this.board = board;
-        this.players = new Player[2];
-        this.players[0] = player1;
-        this.players[1] = player2;
+        this.players = players;
         this.currentPlayerIndex = 0;
         this.scanner = new Scanner(System.in);
         this.winCondition = winCondition;
@@ -36,13 +34,7 @@ public class Game {
     }
 
     private void switchTurn() {
-
-        if (currentPlayerIndex == 0) {
-            currentPlayerIndex = 1;
-        } else {
-            currentPlayerIndex = 0;
-        }
-
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
     }
 
     private Position readPosition() {
