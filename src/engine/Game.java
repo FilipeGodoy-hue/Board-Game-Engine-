@@ -49,7 +49,7 @@ public class Game {
                 return new Position(row -1, column -1);
 
             } catch(InputMismatchException e){
-                System.out.println("Invalid input! Please enter a number between 1 and " + board.getRows() + "for the row, or between 1 and " + board.getColumns() + "for the column.");
+                System.out.println("Invalid input! Please enter a number between 1 and " + board.getRows() + " for the row, or between 1 and " + board.getColumns() + "for the column.");
                 scanner.nextLine();
             }    
         }     
