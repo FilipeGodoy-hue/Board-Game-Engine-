@@ -1,6 +1,6 @@
 # Diagrama de classes
 
-Diagrama do Checkpoint 2. O GitHub desenha o bloco abaixo sozinho; a mesma figura também está em `diagrama-de-classes.png`, para quem abrir o arquivo fora do GitHub.
+Diagrama da versão atual do projeto. O GitHub desenha o bloco abaixo sozinho; a mesma figura está em `diagrama-de-classes.png`, para quem abrir o arquivo fora do GitHub.
 
 ```mermaid
 classDiagram
@@ -8,6 +8,14 @@ classDiagram
 
     class Main {
         +main(args) void
+    }
+
+    class GuiMain {
+        -selectedPosition : Position
+        +main(args) void
+        -buildWindow(game) void
+        -handleClick(game, buttons, button, row, column) void
+        -disableAllButtons(buttons) void
     }
 
     class GameLoader {
@@ -24,7 +32,14 @@ classDiagram
         -piecesPerPlayer : int
         -allowsMovement : boolean
         +play() void
-        -getCurrentPlayer() Player
+        +getBoard() Board
+        +getCurrentPlayer() Player
+        +isMovementPhase() boolean
+        +placeAt(pos) void
+        +moveAt(from, to) void
+        +isWin() boolean
+        +isDraw() boolean
+        +advanceTurn() void
         -switchTurn() void
         -readPosition() Position
     }
@@ -66,7 +81,10 @@ classDiagram
     }
 
     class AlignmentWinCondition {
+        -quantity : int
+        +AlignmentWinCondition(quantity)
         +isMet(board, symbol) boolean
+        -checkDirection(board, symbol, row, col, rowStep, colStep) boolean
     }
 
     class InvalidMoveException
@@ -80,12 +98,16 @@ classDiagram
     WinCondition <|.. AlignmentWinCondition
 
     Game *-- Board
-    Game *-- "2" Player
+    Game *-- "2..*" Player
     Game --> WinCondition
     Board ..> Position
+    GuiMain --> Position
     AlignmentWinCondition ..> Board
 
     Main ..> GameLoader : usa
+    Main ..> Game : joga
+    GuiMain ..> GameLoader : usa
+    GuiMain ..> Game : chama os passos do turno
     GameLoader ..> Game : cria
     GameLoader ..> InvalidConfigurationException : lança
     Board ..> InvalidMoveException : lança
@@ -94,12 +116,13 @@ classDiagram
 
 ## Como ler
 
-Setas tracejadas indicam dependência (uma classe usa a outra, sem guardá-la como atributo). Losango preenchido indica composição: o `Game` guarda o `Board` e os dois `Player`. A seta cheia do `Game` para `WinCondition` é uma associação: o jogo guarda uma regra de vitória, mas não sabe qual implementação é.
+Setas tracejadas indicam dependência: uma classe usa a outra sem guardá-la como atributo. O losango preenchido indica composição: o `Game` guarda o `Board` e os jogadores (dois ou mais, conforme o JSON). A seta cheia do `Game` para `WinCondition` é uma associação: o jogo guarda uma regra de vitória, mas só conhece a interface, não a implementação.
 
-## O que mudou desde o Checkpoint 1
+As exceções `InvalidMoveException` e `InvalidPositionException` também são capturadas pelo `Game`, que mostra a mensagem e repete a jogada. A `InvalidConfigurationException` é capturada em `Main` e `GuiMain`. Essas setas de captura foram omitidas para o desenho não ficar poluído.
 
-- `WinCondition` é uma interface, e `AlignmentWinCondition` a implementa. O `Game` só conhece a interface, então trocar a regra de vitória não exige mexer nele.
-- `GameLoader` é novo. Ele lê o JSON, valida e monta o `Game` pronto.
-- `InvalidConfigurationException` é nova e cobre os erros de arquivo de configuração.
-- `Game` recebe `piecesPerPlayer` e `allowsMovement`. Com `allowsMovement` verdadeiro, ele passa por uma fase de colocar peças e depois por uma fase de mover (Picaria). Com falso, só coloca (jogo da velha).
-- `Board` ganhou `movePiece`, `countPieces`, `getRows` e `getColumns`.
+## O que mudou desde a versão anterior
+
+- `GuiMain` é novo: a interface gráfica em Swing. Ela usa o mesmo `GameLoader` e o mesmo `Game` do terminal, e chama os passos do turno (`placeAt`, `moveAt`, `isWin`, `isDraw`, `advanceTurn`) em vez do `play()`.
+- `Game` agora recebe um array de jogadores e passa a vez com `% players.length`, então aceita mais de dois jogadores. Ganhou os métodos públicos usados pela interface gráfica.
+- `AlignmentWinCondition` recebe `quantity` e confere `quantity` peças seguidas em quatro direções (horizontal, vertical e as duas diagonais), em qualquer tamanho de tabuleiro.
+- `GameLoader` lê `players.count` e `winCondition.quantity`, e usa um `HashSet` para detectar símbolos repetidos. O `HashSet` é usado só dentro do método, por isso não aparece no diagrama.
